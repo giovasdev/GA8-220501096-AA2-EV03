@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tecnologías Emergentes y Disruptivas</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #2563eb;
+            --secondary-color: #4f46e5;
+            --accent-color: #06b6d4;
+            --dark-bg: #0f172a;
+            --dark-secondary: #1e293b;
+            --card-bg: rgba(30, 41, 59, 0.5);
+            --text-light: #cbd5e1;
+            --text-white: #f8fafc;
+            --text-muted: #94a3b8;
+            --border-color: rgba(148, 163, 184, 0.1);
+            --gradient-1: #3b82f6;
+            --gradient-2: #8b5cf6;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, var(--dark-bg) 0%, #1a1f3a 100%);
+            color: var(--text-white);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Animated Background */
+        .bg-animation {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: -1;
+            background: linear-gradient(135deg, var(--dark-bg) 0%, #1a1f3a 100%);
+            overflow: hidden;
+        }
+
+        .bg-animation::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            top: -50%;
+            left: -50%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%232563eb" fill-opacity="0.03" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,122.7C672,117,768,139,864,154.7C960,171,1056,181,1152,165.3C1248,149,1344,107,1392,85.3L1440,64L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>') repeat-x;
+            animation: wave 20s linear infinite;
+        }
+
+        @keyframes wave {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1rem 2rem;
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            transition: all 0.3s ease;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        nav.scrolled {
+            padding: 0.5rem 2rem;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, var(--gradient-1), var(--gradient-2));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            transition: color 0.3s ease;
+            position: relative;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-color);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 4rem 2rem;
+            position: relative;
+        }
+
+        .hero-content {
+            text-align: center;
+            max-width: 800px;
+            animation: fadeInUp 1s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--gradient-1), var(--gradient-2));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            color: var(--text-light);
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(37, 99, 235, 0.2);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(37, 99, 235, 0.3);
+        }
+
+        /* Section Styles */
+        section {
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+            display: inline-block;
+            width: 100%;
+            color: var(--text-white);
+            font-weight: 700;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: var(--primary-color);
+            border-radius: 2px;
+        }
+
+        /* Tech Cards Grid */
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .tech-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border-radius: 12px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+            border: 1px solid var(--border-color);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tech-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, transparent, rgba(37, 99, 235, 0.05));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .tech-card:hover::before {
+            opacity: 1;
+        }
+
+        .tech-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            border-color: var(--primary-color);
+        }
+
+        .tech-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .tech-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--text-white);
+            font-weight: 600;
+        }
+
+        .tech-card p {
+            line-height: 1.6;
+            color: var(--text-light);
+        }
+
+        /* Featured Technologies Section */
+        .featured-tech {
+            background: var(--dark-secondary);
+            border-radius: 16px;
+            padding: 3rem;
+            margin: 4rem auto;
+            backdrop-filter: blur(10px);
+            max-width: 1200px;
+            border: 1px solid var(--border-color);
+        }
+
+        .featured-item {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border-left: 4px solid var(--primary-color);
+            transition: all 0.3s ease;
+        }
+
+        .featured-item:hover {
+            background: rgba(37, 99, 235, 0.05);
+            transform: translateX(5px);
+        }
+
+        .featured-item h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            font-size: 1.8rem;
+            font-weight: 600;
+        }
+
+        .feature-details {
+            margin-top: 1rem;
+        }
+
+        .feature-details h4 {
+            color: var(--accent-color);
+            margin: 1rem 0 0.5rem;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .feature-details ul {
+            list-style: none;
+            padding-left: 1rem;
+        }
+
+        .feature-details li {
+            position: relative;
+            padding-left: 1.5rem;
+            margin-bottom: 0.5rem;
+            line-height: 1.6;
+            color: var(--text-light);
+        }
+
+        .feature-details li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: var(--primary-color);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .modal.active {
+            display: flex;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background: var(--dark-secondary);
+            backdrop-filter: blur(20px);
+            border-radius: 12px;
+            padding: 2rem;
+            max-width: 600px;
+            width: 100%;
+            max-height: 80vh;
+            overflow-y: auto;
+            position: relative;
+            animation: slideIn 0.3s ease;
+            border: 1px solid var(--border-color);
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .modal-content h2 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .modal-content h3 {
+            color: var(--accent-color);
+            margin: 1.5rem 0 1rem;
+            font-weight: 600;
+        }
+
+        .modal-content h4 {
+            color: var(--text-white);
+            margin: 1rem 0 0.5rem;
+            font-weight: 600;
+        }
+
+        .modal-content ul {
+            color: var(--text-light);
+        }
+
+        .modal-content p {
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .close-modal:hover {
+            transform: rotate(90deg);
+            color: var(--primary-color);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark-secondary);
+            padding: 2rem;
+            text-align: center;
+            margin-top: 4rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        footer p {
+            color: var(--text-muted);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .tech-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+        }
+
+        /* Scroll animations */
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .scroll-reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Subtle glow effects */
+        @keyframes subtleGlow {
+            0%, 100% {
+                box-shadow: 0 0 5px rgba(37, 99, 235, 0.1);
+            }
+            50% {
+                box-shadow: 0 0 15px rgba(37, 99, 235, 0.2);
+            }
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--dark-bg);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary-color);
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--secondary-color);
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-animation"></div>
+    
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <div class="logo">AGVA</div>
+            <ul class="nav-links">
+                <li><a href="#home">Inicio</a></li>
+                <li><a href="#technologies">Tecnologías</a></li>
+                <li><a href="#featured">Destacadas</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Tecnologías Emergentes y Disruptivas</h1>
+            <p>Explorando el futuro de la innovación tecnológica que está transformando nuestro mundo</p>
+            <a href="#technologies" class="cta-button">Explorar Tecnologías</a>
+        </div>
+    </section>
+
+    <!-- Technologies Section -->
+    <section id="technologies" class="scroll-reveal">
+        <h2 class="section-title">Tecnologías Investigadas</h2>
+        <div class="tech-grid">
+            <div class="tech-card" onclick="openModal('iot')">
+                <span class="tech-icon">🌐</span>
+                <h3>Internet de las Cosas (IoT)</h3>
+                <p>Red de dispositivos físicos conectados que recopilan e intercambian datos, creando un ecosistema inteligente de aparatos interconectados.</p>
+            </div>
+            
+            <div class="tech-card" onclick="openModal('ai')">
+                <span class="tech-icon">🤖</span>
+                <h3>Inteligencia Artificial</h3>
+                <p>Sistemas que simulan la inteligencia humana, incluyendo softbots y algoritmos de aprendizaje automático que mejoran con la experiencia.</p>
+            </div>
+            
+            <div class="tech-card" onclick="openModal('crowdsourcing')">
+                <span class="tech-icon">👥</span>
+                <h3>Crowdsourcing</h3>
+                <p>Aprovechamiento del poder colectivo de muchas personas para resolver problemas, generar ideas o completar tareas.</p>
+            </div>
+            
+            <div class="tech-card" onclick="openModal('voice')">
+                <span class="tech-icon">🎤</span>
+                <h3>Voice to Text</h3>
+                <p>Tecnología de reconocimiento de voz que convierte el habla en texto, impulsando el crecimiento de asistentes virtuales.</p>
+            </div>
+            
+            <div class="tech-card" onclick="openModal('geo')">
+                <span class="tech-icon">📍</span>
+                <h3>Geolocalización</h3>
+                <p>Tecnología de ubicación precisa utilizada en drones, sistemas de seguridad y control ciudadano.</p>
+            </div>
+            
+            <div class="tech-card" onclick="openModal('3d')">
+                <span class="tech-icon">🎨</span>
+                <h3>Impresión 3D</h3>
+                <p>Fabricación aditiva que crea objetos tridimensionales capa por capa, democratizando la producción.</p>
+            </div>
+            
+            <div class="tech-card" onclick="openModal('blockchain')">
+                <span class="tech-icon">🔗</span>
+                <h3>Blockchain</h3>
+                <p>Tecnología de cadena de bloques que proporciona un registro inmutable y descentralizado de transacciones.</p>
+            </div>
+            
+            <div class="tech-card" onclick="openModal('knowledge')">
+                <span class="tech-icon">📚</span>
+                <h3>Bases de Conocimiento</h3>
+                <p>Sistemas de gestión de información estructurada, como "Googles privados" para organizaciones.</p>
+            </div>
+            
+            <div class="tech-card" onclick="openModal('robotics')">
+                <span class="tech-icon">🦾</span>
+                <h3>Robótica Avanzada</h3>
+                <p>Desde exoesqueletos hasta manufactura automatizada, revolucionando la producción y asistencia humana.</p>
+            </div>
+            
+            <div class="tech-card" onclick="openModal('visual')">
+                <span class="tech-icon">👓</span>
+                <h3>Tecnologías Visuales</h3>
+                <p>Realidad virtual, aumentada, 3D y hologramas que transforman nuestra percepción e interacción con el mundo digital.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Technologies Section -->
+    <section id="featured" class="featured-tech scroll-reveal">
+        <h2 class="section-title">3 Tecnologías Destacadas</h2>
+        
+        <div class="featured-item">
+            <h3>1. Inteligencia Artificial</h3>
+            <div class="feature-details">
+                <h4>¿En qué consiste?</h4>
+                <p>La IA es la simulación de procesos de inteligencia humana por parte de máquinas, especialmente sistemas informáticos. Incluye el aprendizaje automático, razonamiento y autocorrección.</p>
+                
+                <h4>Características importantes:</h4>
+                <ul>
+                    <li>Aprendizaje automático (Machine Learning)</li>
+                    <li>Procesamiento del lenguaje natural</li>
+                    <li>Visión por computadora</li>
+                    <li>Redes neuronales profundas</li>
+                    <li>Capacidad de predicción y análisis</li>
+                </ul>
+                
+                <h4>¿Cómo se puede utilizar en sistemas de seguridad electrónica?</h4>
+                <ul>
+                    <li>Reconocimiento facial para control de acceso</li>
+                    <li>Detección de comportamientos anómalos en tiempo real</li>
+                    <li>Análisis predictivo de amenazas de seguridad</li>
+                    <li>Sistemas de vigilancia inteligente con alertas automáticas</li>
+                    <li>Identificación de patrones en grandes volúmenes de datos de seguridad</li>
+                </ul>
+                
+                <h4>Recursos necesarios para un proyecto:</h4>
+                <ul>
+                    <li>Conocimientos en Python, TensorFlow o PyTorch</li>
+                    <li>Datasets para entrenamiento</li>
+                    <li>Poder computacional (GPU para modelos complejos)</li>
+                    <li>APIs de servicios cloud (AWS, Google Cloud, Azure)</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="featured-item">
+            <h3>2. Blockchain</h3>
+            <div class="feature-details">
+                <h4>¿En qué consiste?</h4>
+                <p>Blockchain es una tecnología de registro distribuido que mantiene una lista creciente de registros (bloques) enlazados y asegurados mediante criptografía.</p>
+                
+                <h4>Características importantes:</h4>
+                <ul>
+                    <li>Descentralización completa</li>
+                    <li>Inmutabilidad de registros</li>
+                    <li>Transparencia y trazabilidad</li>
+                    <li>Contratos inteligentes</li>
+                    <li>Seguridad criptográfica avanzada</li>
+                </ul>
+                
+                <h4>¿Cómo se puede utilizar en sistemas de seguridad electrónica?</h4>
+                <ul>
+                    <li>Registro inmutable de eventos de seguridad y accesos</li>
+                    <li>Autenticación descentralizada de dispositivos IoT</li>
+                    <li>Gestión segura de credenciales y permisos</li>
+                    <li>Trazabilidad completa de cadena de custodia</li>
+                    <li>Contratos inteligentes para respuesta automática a incidentes</li>
+                </ul>
+                
+                <h4>Recursos necesarios para un proyecto:</h4>
+                <ul>
+                    <li>Conocimientos en Solidity, Web3.js</li>
+                    <li>Plataforma blockchain (Ethereum, Hyperledger)</li>
+                    <li>Servidor o nodo para la red</li>
+                    <li>Wallet de criptomonedas para pruebas</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="featured-item">
+            <h3>3. Internet de las Cosas (IoT)</h3>
+            <div class="feature-details">
+                <h4>¿En qué consiste?</h4>
+                <p>IoT es la interconexión de dispositivos físicos equipados con sensores, software y conectividad de red que les permite recopilar e intercambiar datos.</p>
+                
+                <h4>Características importantes:</h4>
+                <ul>
+                    <li>Conectividad ubicua</li>
+                    <li>Sensores y actuadores integrados</li>
+                    <li>Procesamiento en tiempo real</li>
+                    <li>Análisis de big data</li>
+                    <li>Automatización inteligente</li>
+                </ul>
+                
+                <h4>¿Cómo se puede utilizar en sistemas de seguridad electrónica?</h4>
+                <ul>
+                    <li>Sensores de movimiento y presencia conectados en red</li>
+                    <li>Cámaras IP con análisis de video en tiempo real</li>
+                    <li>Sistemas de alarma inteligentes con notificaciones móviles</li>
+                    <li>Control de acceso biométrico conectado a la nube</li>
+                    <li>Integración de dispositivos de seguridad en plataforma unificada</li>
+                </ul>
+                
+                <h4>Recursos necesarios para un proyecto:</h4>
+                <ul>
+                    <li>Microcontroladores (Arduino, Raspberry Pi)</li>
+                    <li>Sensores específicos según aplicación</li>
+                    <li>Protocolo de comunicación (MQTT, CoAP)</li>
+                    <li>Plataforma IoT cloud (AWS IoT, Azure IoT)</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal -->
+    <div class="modal" id="techModal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeModal()">&times;</button>
+            <div id="modalContent"></div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 Tecnologías Emergentes y Disruptivas | Investigación Académica by Andres Giovanny Vasco</p>
+    </footer>
+
+    <script>
+        // Tech details for modals
+        const techDetails = {
+            iot: {
+                title: "Internet de las Cosas (IoT)",
+                content: `
+                    <h3>El Crecimiento de los Aparatos Inteligentes</h3>
+                    <p>El Internet de las Cosas representa una revolución en la conectividad, donde objetos cotidianos se vuelven "inteligentes" al estar conectados a Internet.</p>
+                    <h4>Aplicaciones actuales:</h4>
+                    <ul>
+                        <li>Smart homes con termostatos inteligentes como Nest</li>
+                        <li>Wearables para monitoreo de salud</li>
+                        <li>Ciudades inteligentes con sensores de tráfico</li>
+                        <li>Industria 4.0 con maquinaria conectada</li>
+                    </ul>
+                    <h4>Impacto futuro:</h4>
+                    <p>Se estima que para 2025 habrá más de 75 mil millones de dispositivos IoT conectados globalmente, transformando completamente nuestra interacción con el entorno.</p>
+                `
+            },
+            ai: {
+                title: "Inteligencia Artificial",
+                content: `
+                    <h3>Softbots y Aprendizaje Automático</h3>
+                    <p>La IA está redefiniendo las capacidades computacionales, permitiendo que las máquinas aprendan, razonen y tomen decisiones de manera autónoma.</p>
+                    <h4>Tipos de IA:</h4>
+                    <ul>
+                        <li>IA Estrecha: Diseñada para tareas específicas</li>
+                        <li>Machine Learning: Algoritmos que mejoran con datos</li>
+                        <li>Deep Learning: Redes neuronales profundas</li>
+                        <li>IA General: El objetivo futuro de inteligencia similar a la humana</li>
+                    </ul>
+                    <h4>Aplicaciones revolucionarias:</h4>
+                    <p>Desde GPT-4 en procesamiento de lenguaje hasta AlphaFold en predicción de estructuras proteicas, la IA está acelerando descubrimientos científicos.</p>
+                `
+            },
+            crowdsourcing: {
+                title: "Crowdsourcing",
+                content: `
+                    <h3>El Poder de Muchos</h3>
+                    <p>El crowdsourcing aprovecha la inteligencia colectiva y los recursos de grandes grupos de personas para resolver problemas complejos.</p>
+                    <h4>Modelos exitosos:</h4>
+                    <ul>
+                        <li>Wikipedia: Enciclopedia colaborativa</li>
+                        <li>Kickstarter: Financiación colectiva</li>
+                        <li>Waze: Navegación con datos de usuarios</li>
+                        <li>Foldit: Investigación científica gamificada</li>
+                    </ul>
+                    <h4>Ventajas competitivas:</h4>
+                    <p>Reduce costos, acelera la innovación, diversifica perspectivas y crea comunidades comprometidas alrededor de proyectos.</p>
+                `
+            },
+            voice: {
+                title: "Voice to Text",
+                content: `
+                    <h3>El Crecimiento de los Asistentes Virtuales</h3>
+                    <p>La tecnología de reconocimiento de voz ha alcanzado niveles de precisión superiores al 95%, transformando la interacción humano-computadora.</p>
+                    <h4>Asistentes populares:</h4>
+                    <ul>
+                        <li>Alexa de Amazon</li>
+                        <li>Google Assistant</li>
+                        <li>Siri de Apple</li>
+                        <li>Cortana de Microsoft</li>
+                    </ul>
+                    <h4>Aplicaciones empresariales:</h4>
+                    <p>Transcripción automática de reuniones, dictado médico, atención al cliente automatizada y accesibilidad para personas con discapacidades.</p>
+                `
+            },
+            geo: {
+                title: "Geolocalización",
+                content: `
+                    <h3>Drones, Seguridad y Control Ciudadano</h3>
+                    <p>La geolocalización precisa está habilitando nuevas aplicaciones en seguridad, logística y servicios urbanos.</p>
+                    <h4>Tecnologías clave:</h4>
+                    <ul>
+                        <li>GPS de alta precisión</li>
+                        <li>Beacons Bluetooth para interiores</li>
+                        <li>Drones autónomos con navegación</li>
+                        <li>Sistemas de vigilancia inteligente</li>
+                    </ul>
+                    <h4>Consideraciones éticas:</h4>
+                    <p>El balance entre seguridad y privacidad es crucial. Las regulaciones como GDPR están definiendo límites para el uso de datos de ubicación.</p>
+                `
+            },
+            '3d': {
+                title: "Impresión 3D",
+                content: `
+                    <h3>Uno en Cada Casa</h3>
+                    <p>La impresión 3D está democratizando la manufactura, permitiendo la producción personalizada y local de objetos complejos.</p>
+                    <h4>Aplicaciones innovadoras:</h4>
+                    <ul>
+                        <li>Prótesis médicas personalizadas</li>
+                        <li>Construcción de viviendas</li>
+                        <li>Piezas de repuesto on-demand</li>
+                        <li>Bioimpresión de tejidos</li>
+                    </ul>
+                    <h4>El futuro:</h4>
+                    <p>Se proyecta que el mercado de impresión 3D alcanzará $44.5 mil millones para 2026, con impresoras cada vez más accesibles para hogares.</p>
+                `
+            },
+            blockchain: {
+                title: "Blockchain",
+                content: `
+                    <h3>Cadena de Bloques</h3>
+                    <p>Blockchain proporciona un libro de contabilidad distribuido, transparente e inmutable que está revolucionando la confianza digital.</p>
+                    <h4>Más allá de las criptomonedas:</h4>
+                    <ul>
+                        <li>Smart contracts automatizados</li>
+                        <li>Identidad digital soberana</li>
+                        <li>Trazabilidad en supply chain</li>
+                        <li>NFTs y propiedad digital</li>
+                    </ul>
+                    <h4>Desafíos actuales:</h4>
+                    <p>Escalabilidad, consumo energético y regulación son los principales retos que la tecnología está abordando con soluciones como Proof of Stake.</p>
+                `
+            },
+            knowledge: {
+                title: "Bases de Conocimiento",
+                content: `
+                    <h3>Googles Privados</h3>
+                    <p>Las bases de conocimiento empresariales están creando "Googles privados" que centralizan y democratizan el acceso a la información organizacional.</p>
+                    <h4>Plataformas líderes:</h4>
+                    <ul>
+                        <li>Confluence para documentación</li>
+                        <li>Elasticsearch para búsqueda</li>
+                        <li>Knowledge graphs con IA</li>
+                        <li>Wikis corporativos</li>
+                    </ul>
+                    <h4>Beneficios organizacionales:</h4>
+                    <p>Reducción del 35% en tiempo de búsqueda de información, mejor onboarding de empleados y preservación del conocimiento institucional.</p>
+                `
+            },
+            robotics: {
+                title: "Robótica Avanzada",
+                content: `
+                    <h3>Desde Exoesqueletos hasta Manufactura Automatizada</h3>
+                    <p>La robótica está expandiéndose más allá de las fábricas, integrándose en la vida cotidiana y aumentando las capacidades humanas.</p>
+                    <h4>Innovaciones destacadas:</h4>
+                    <ul>
+                        <li>Exoesqueletos para rehabilitación y trabajo pesado</li>
+                        <li>Robots colaborativos (cobots) en manufactura</li>
+                        <li>Cirugía robótica de precisión</li>
+                        <li>Robots de servicio en hospitality</li>
+                    </ul>
+                    <h4>Impacto laboral:</h4>
+                    <p>Se estima que la robótica creará 97 millones de nuevos empleos para 2025, mientras transforma otros 85 millones de roles existentes.</p>
+                `
+            },
+            visual: {
+                title: "Tecnologías Visuales Emergentes",
+                content: `
+                    <h3>3D, Virtual, Aumentada y Hologramas</h3>
+                    <p>Las tecnologías visuales están creando nuevas dimensiones de interacción y experiencia, fusionando lo digital con lo físico.</p>
+                    <h4>Tecnologías en desarrollo:</h4>
+                    <ul>
+                        <li>VR inmersiva con haptic feedback</li>
+                        <li>AR para mantenimiento industrial</li>
+                        <li>Hologramas para telepresencia</li>
+                        <li>Displays 3D sin gafas</li>
+                    </ul>
+                    <h4>El metaverso:</h4>
+                    <p>La convergencia de estas tecnologías está creando espacios virtuales persistentes donde trabajo, entretenimiento y socialización se fusionan.</p>
+                `
+            }
+        };
+
+        // Modal functions
+        function openModal(tech) {
+            const modal = document.getElementById('techModal');
+            const modalContent = document.getElementById('modalContent');
+            const details = techDetails[tech];
+            
+            if (details) {
+                modalContent.innerHTML = `
+                    <h2>${details.title}</h2>
+                    ${details.content}
+                `;
+                modal.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('techModal');
+            modal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Close modal on outside click
+        document.getElementById('techModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Scroll reveal animation
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.scroll-reveal').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Add subtle hover animation to tech cards
+        document.querySelectorAll('.tech-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.animation = 'subtleGlow 2s ease-in-out infinite';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.animation = '';
+            });
+        });
+
+        // Parallax effect for hero section
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const hero = document.querySelector('.hero-content');
+            if (hero) {
+                hero.style.transform = `translateY(${scrolled * 0.3}px)`;
+                hero.style.opacity = 1 - scrolled / 800;
+            }
+        });
+
+        // Add typing effect to hero title
+        function typeWriter() {
+            const text = "Tecnologías Emergentes y Disruptivas";
+            const h1 = document.querySelector('.hero h1');
+            if (h1 && !h1.dataset.typed) {
+                h1.dataset.typed = 'true';
+                h1.textContent = '';
+                let i = 0;
+                
+                function type() {
+                    if (i < text.length) {
+                        h1.textContent += text.charAt(i);
+                        i++;
+                        setTimeout(type, 50);
+                    }
+                }
+                
+                type();
+            }
+        }
+
+        // Initialize typing effect when page loads
+        window.addEventListener('load', typeWriter);
+    </script>
+</body>
+</html>
